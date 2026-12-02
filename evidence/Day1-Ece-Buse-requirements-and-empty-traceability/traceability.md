@@ -1,6 +1,6 @@
 # Traceability table
 
-Pricing rows were filled when tests/test_pricing.py was added. Order rows stay empty until those tests exist. Expected results come from the requirements, not from the current function output.
+Pricing tests are in tests/test_pricing.py. Order tests are in tests/test_orders.py. Expected results come from the requirements, not from the current function output.
 
 | Requirement | Test name | Expected result |
 |---|---|---|
@@ -14,11 +14,11 @@ Pricing rows were filled when tests/test_pricing.py was added. Order rows stay e
 | R-P6 | test_premium_15000_shipping_follows_original_subtotal | Discounted amount 12,750 and shipping 0 |
 | R-P2, R-P5 | test_premium_between_10000_and_14999_gets_15_percent_and_pays_500 | 15% and a 500 fee at 10,000, 10,001, and 14,999 |
 | R-P6 | test_order_total_at_boundaries | Total equals subtotal minus the floored discount plus shipping |
-| R-O1 |  |  |
-| R-O2 |  |  |
-| R-O3 |  |  |
-| R-O4 |  |  |
-| R-O5 |  |  |
-| R-O6 |  |  |
-| R-O7 |  |  |
-| R-O8 |  |  |
+| R-O1 | test_place_valid_order (including exact-stock) | Valid orders are accepted, including when quantity equals available stock. |
+| R-O2 | test_place_invalid_order_keeps_stock_and_orders, test_duplicate_order_id_keeps_original_order_and_stock | ValueError. Stock and all order records stay unchanged. |
+| R-O3 | test_terminal_order_rejects_transition_without_changes (cancel-shipped and cancel-cancelled) | ValueError. Stock and all order records stay unchanged. |
+| R-O4 | test_cancel_placed_order_restores_stock, test_terminal_order_rejects_transition_without_changes (cancel-cancelled) | The first cancellation changes the status to CANCELLED and restores two units. The second raises ValueError without restoring stock again. |
+| R-O5 | test_place_valid_order | Stock drops by the ordered quantity. The stored and returned totals equal the expected total. The status is PLACED. |
+| R-O6 | test_ship_placed_order_keeps_stock_unchanged | Status becomes SHIPPED and stock stays at three units. |
+| R-O7 | test_terminal_order_rejects_transition_without_changes | Shipping or cancelling a SHIPPED or CANCELLED order raises ValueError. Stock and all order records stay unchanged. |
+| R-O8 | test_unknown_order_id_raises_key_error_without_changes | Shipping or cancelling an unknown order raises KeyError. Stock and all order records stay unchanged. |
