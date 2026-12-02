@@ -23,4 +23,4 @@ Files
 - python-version.txt
 - pytest-v.txt
 - coverage-term.txt
-- coverage.xml
+- starter-suite-coverage.xml

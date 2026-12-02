@@ -34,4 +34,4 @@ Files
 - actions-run.json
 - actions-run.log
 - actions-screenshot-bookstore-tests-success.png
-- ci-coverage-artifact/coverage.xml
+- ci-coverage-artifact/ci-starter-coverage.xml
