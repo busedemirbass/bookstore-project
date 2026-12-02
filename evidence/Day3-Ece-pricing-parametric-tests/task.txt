@@ -1,0 +1,20 @@
+Task: Day 3, Ece. Parametric pricing tests derived from the decision tables and the boundaries.
+Completion criterion: pricing tests that match those tables and boundaries.
+File: tests/test_pricing.py. tests/test_starter.py was not modified. bookstore/ was not modified.
+
+Command: python -m pytest tests/test_pricing.py -v
+Result on the original implementation: 73 passed, 4 failed.
+The starter file still passes on its own: 2 passed. See starter-still-passes.txt.
+
+The four failures are the premium rate at exactly 10,000 cents. The requirement R-P2 expects 15. The original function returns 10. The assertions were left at 15.
+
+Failed tests
+- test_discount_rate_partitions[R-P2-10000-premium]
+- test_discount_rate_partitions[R-P4-10000-premium-coupon-does-not-stack]
+- test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P2-R-P5-10000]
+- test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P5-10000-express-ignored]
+
+Required examples that pass
+- Premium 10,001: discount floors to 1,500 and the total is 9,001.
+- Premium 15,000: discounted amount is 12,750 and shipping is 0.
+- Premium 10,001 and 14,999: 15% discount and a 500 shipping fee.

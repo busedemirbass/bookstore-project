@@ -1,0 +1,3 @@
+Task: Day 3, Ece. Complete and reduced decision tables for discount and for shipping.
+Completion criterion: two complete tables and two reduced tables.
+Result: decision-tables.md. Negative subtotals are outside the tables. Don't-care conditions are marked and justified.
