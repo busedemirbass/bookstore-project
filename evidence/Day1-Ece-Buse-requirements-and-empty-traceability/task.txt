@@ -1,0 +1,20 @@
+Task: Day 1, Ece and Buse. Split section 4 of the project instructions into atomic requirements and assign identifiers.
+Completion criterion: the requirement-identifier list and an empty traceability table.
+
+Done in this folder
+- requirements.md assigns R-P1..R-P6 and R-O1..R-O8 from section 4 only.
+- traceability.md has one row per requirement. Test name and expected result are empty.
+- The scope note is included in requirements.md.
+
+Deliberately not done
+- No new test file was added. The measured deliverable of this task is an empty table.
+- tests/test_starter.py was not modified.
+- bookstore/ was not modified.
+- Equivalence partitions, decision tables, and the state table are later tasks. Tests are written from those designs, in separate files under tests/.
+
+File rule recorded for the later tests
+- Pricing tests will go in tests/test_pricing.py.
+- Order tests will go in tests/test_orders.py.
+- The starter file stays unchanged so the two suites can be run separately:
+  python -m pytest tests/test_starter.py -v
+  python -m pytest tests/test_pricing.py tests/test_orders.py -v

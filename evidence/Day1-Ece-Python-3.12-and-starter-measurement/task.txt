@@ -1,0 +1,26 @@
+Task: Day 1, Ece. Install Python 3.12 and the requirements, then run the original pytest and coverage commands.
+Completion criterion: Python version record, first test output, and coverage record.
+Suite: tests/test_starter.py only.
+Code under test: bookstore/ matches baseline 2280181027a4ad983a47991fbadec114b64a8a08. HEAD is a754ec14de749ca789d23af8e17979b0069caf7e and does not change bookstore/ or tests/.
+
+Commands
+- python --version
+- python -m pytest -v
+- python -m pytest --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+
+Result
+- Python 3.12.13
+- 2 passed: test_standard_shipping, test_order_reduces_stock
+
+coverage.xml counts for the starter suite on the original implementation
+- lines-covered 30, lines-valid 50
+- statement coverage = 30 / 50 = 60%
+- branches-covered 11, branches-valid 26
+- branch coverage = 11 / 26 = 42.31%
+- The terminal Cover column is 54%. That column is (30 + 11) / (50 + 26) = 41 / 76. It is neither statement nor branch coverage.
+
+Files
+- python-version.txt
+- pytest-v.txt
+- coverage-term.txt
+- coverage.xml

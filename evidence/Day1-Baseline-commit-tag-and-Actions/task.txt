@@ -1,0 +1,37 @@
+Task: Day 1 baseline. Preserve the original starter in Git, including the hidden .github directory, tag that commit baseline, push, and record the first Actions run.
+Completion criterion: original commit id, baseline tag, repository link, and the first Actions run.
+
+Repository: https://github.com/busedemirbass/bookstore-project
+Baseline commit: 2280181027a4ad983a47991fbadec114b64a8a08
+Baseline message: Original implementation
+Tag: baseline, on that same commit, pushed to origin.
+HEAD and origin/main: a754ec14de749ca789d23af8e17979b0069caf7e
+HEAD message: Remove OS files
+bookstore/, tests/, requirements.txt, and .github are unchanged between baseline and HEAD.
+
+First Actions run
+- Workflow: Bookstore tests
+- Run: https://github.com/busedemirbass/bookstore-project/actions/runs/46935385966
+- Event: push
+- Ref: baseline
+- Commit: 2280181027a4ad983a47991fbadec114b64a8a08
+- Conclusion: success
+- Duration: 14s
+- Created: 2026-12-02T18:01:39Z
+- Runner steps include ubuntu-latest, Python 3.12, pip install -r requirements.txt, pytest with branch coverage, term-missing, coverage.xml, and the coverage artifact upload.
+- CI coverage.xml has the same counters as the local Day 1 measurement: lines 30/50, branches 11/26.
+
+A later run also succeeded and must not be mixed with this first run:
+- https://github.com/busedemirbass/bookstore-project/actions/runs/46935775958
+- Ref: main
+- Commit message: Remove OS files
+- Created: 2026-12-02T18:07:53Z
+- Duration: 24s
+
+Files
+- git-baseline.txt
+- actions-run-list.txt
+- actions-run.json
+- actions-run.log
+- actions-screenshot-bookstore-tests-success.png
+- ci-coverage-artifact/coverage.xml

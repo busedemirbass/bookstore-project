@@ -1,0 +1,11 @@
+Evidence recorded so far. Each folder is one completed task. Add later tasks as sibling folders and merge them into the English report at submission. These files are not committed.
+
+Recorded
+- Day1-Ece-Python-3.12-and-starter-measurement
+- Day1-Baseline-commit-tag-and-Actions
+- Day1-Ece-Buse-requirements-and-empty-traceability
+
+Not done, so not stored here
+- Equivalence partitions, boundary values, and decision tables
+- New pricing tests
+- Defect records, fixes, mutation, flaky-test demo, and the final report

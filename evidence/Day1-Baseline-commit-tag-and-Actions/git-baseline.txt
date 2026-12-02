@@ -1,0 +1,52 @@
+command: git status -sb
+## main...origin/main
+?? "Ekran Resmi 2026-12-02 21.04.25.png"
+?? evidence/
+
+command: git rev-parse baseline
+2280181027a4ad983a47991fbadec114b64a8a08
+command: git rev-parse HEAD
+a754ec14de749ca789d23af8e17979b0069caf7e
+
+command: git log --decorate --format=fuller
+commit a754ec14de749ca789d23af8e17979b0069caf7e (HEAD -> main, origin/main)
+Author:     Ece Kilicaslan <ecekilicaslan15@gmail.com>
+AuthorDate: Wed Dec 2 21:01:18 2026 +0300
+Commit:     Ece Kilicaslan <ecekilicaslan15@gmail.com>
+CommitDate: Wed Dec 2 21:01:18 2026 +0300
+
+    Remove OS files
+    
+    Co-authored-by: Cursor <cursoragent@cursor.com>
+
+commit 2280181027a4ad983a47991fbadec114b64a8a08 (tag: baseline)
+Author:     Ece Kilicaslan <ecekilicaslan15@gmail.com>
+AuthorDate: Wed Dec 2 20:38:36 2026 +0300
+Commit:     Ece Kilicaslan <ecekilicaslan15@gmail.com>
+CommitDate: Wed Dec 2 20:38:36 2026 +0300
+
+    Original implementation
+
+command: git diff --stat baseline HEAD -- bookstore tests requirements.txt .github
+(empty diff means those paths are unchanged since baseline)
+
+command: git ls-tree -r baseline --name-only
+.DS_Store
+.github/workflows/tests.yml
+.gitignore
+"Icon\r"
+README.md
+bookstore/__init__.py
+bookstore/orders.py
+bookstore/pricing.py
+requirements.txt
+tests/test_starter.py
+
+command: git remote -v
+origin	https://github.com/busedemirbass/bookstore-project.git (fetch)
+origin	https://github.com/busedemirbass/bookstore-project.git (push)
+
+command: git ls-remote --heads origin
+a754ec14de749ca789d23af8e17979b0069caf7e	refs/heads/main
+command: git ls-remote --tags origin
+2280181027a4ad983a47991fbadec114b64a8a08	refs/tags/baseline
