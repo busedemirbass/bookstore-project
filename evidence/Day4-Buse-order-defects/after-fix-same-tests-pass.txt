@@ -1,0 +1,20 @@
+commit: e49e68fd35a4800e994cc0f808c57adc374cad74
+date: 2026-12-03
+python: Python 3.12.13
+command: python -m pytest tests/test_orders.py::test_place_valid_order[exact-stock] tests/test_orders.py::test_place_invalid_order_keeps_stock_and_orders[one-above-stock] tests/test_orders.py::test_cancel_placed_order_restores_stock tests/test_orders.py::test_terminal_order_rejects_transition_without_changes -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- /Users/ecekilicaslan/Desktop/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/ecekilicaslan/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 7 items
+
+tests/test_orders.py::test_place_valid_order[exact-stock] PASSED         [ 14%]
+tests/test_orders.py::test_place_invalid_order_keeps_stock_and_orders[one-above-stock] PASSED [ 28%]
+tests/test_orders.py::test_cancel_placed_order_restores_stock PASSED     [ 42%]
+tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[ship-shipped] PASSED [ 57%]
+tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[ship-cancelled] PASSED [ 71%]
+tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[cancel-shipped] PASSED [ 85%]
+tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[cancel-cancelled] PASSED [100%]
+
+============================== 7 passed in 0.02s ===============================
