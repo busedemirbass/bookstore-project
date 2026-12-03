@@ -1,0 +1,17 @@
+commit: e9d4d72ad6a3cbc4367709203bc5b90076a6e6ff
+command: python -m pytest tests/test_pricing.py -v -k 10000-premium or R-P2-R-P5-10000 or R-P5-10000-express-ignored
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- /Users/ecekilicaslan/Desktop/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/ecekilicaslan/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 77 items / 71 deselected / 6 selected
+
+tests/test_pricing.py::test_discount_rate_partitions[R-P2-10000-premium] PASSED [ 16%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P4-10000-premium-coupon-does-not-stack] PASSED [ 33%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10000-premium-express] PASSED [ 50%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10000-premium] PASSED [ 66%]
+tests/test_pricing.py::test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P2-R-P5-10000] PASSED [ 83%]
+tests/test_pricing.py::test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P5-10000-express-ignored] PASSED [100%]
+
+======================= 6 passed, 71 deselected in 0.02s =======================

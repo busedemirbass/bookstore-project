@@ -1,0 +1,25 @@
+Task: Day 5, Ece. Fix each confirmed pricing defect in its own commit, then compare starter and expanded coverage on that corrected commit.
+Fix commit: e9d4d72ad6a3cbc4367709203bc5b90076a6e6ff
+Message: Fix D1: include 10000 cents in the premium discount
+Change: bookstore/pricing.py, the premium condition is now subtotal >= 10000.
+
+Both suites below were run on that same commit, with Python 3.12.13.
+
+Starter suite: tests/test_starter.py
+- lines-covered 30, lines-valid 50
+- statement coverage = 30 / 50 = 60%
+- branches-covered 11, branches-valid 26
+- branch coverage = 11 / 26 = 42.31%
+- The terminal Cover column is 54%. That is (30 + 11) / (50 + 26) = 41 / 76, not either coverage.
+
+Expanded suite: tests/test_pricing.py and tests/test_orders.py
+- lines-covered 50, lines-valid 50
+- statement coverage = 50 / 50 = 100%
+- branches-covered 26, branches-valid 26
+- branch coverage = 26 / 26 = 100%
+- pricing.py is 23/23 statements and 16/16 branches. No pricing line or branch is missing.
+
+No further pricing test was added. The expanded suite already reaches every pricing statement and branch, so there is no remaining pricing gap to target.
+
+The four tests that failed before the fix pass on this commit. See previously-failing-tests-now-pass.txt.
+The starter suite also passes. The full run on this commit is 99 passed.

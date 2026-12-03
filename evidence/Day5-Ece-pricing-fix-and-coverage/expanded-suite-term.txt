@@ -1,0 +1,24 @@
+commit: e9d4d72ad6a3cbc4367709203bc5b90076a6e6ff
+command: python -m pytest tests/test_pricing.py tests/test_orders.py --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/ecekilicaslan/Desktop/bookstore_project
+plugins: cov-7.1.0
+collected 97 items
+
+tests/test_pricing.py .................................................. [ 51%]
+...........................                                              [ 79%]
+tests/test_orders.py ....................                                [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+Coverage XML written to file evidence/Day5-Ece-pricing-fix-and-coverage/expanded-suite-coverage.xml
+============================== 97 passed in 0.17s ==============================
