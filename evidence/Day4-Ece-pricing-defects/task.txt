@@ -1,0 +1,4 @@
+Task: Day 4, Ece. Run the expanded pricing suite on the original pricing implementation and record every failure.
+Completion criterion: a dated pytest output and a pricing defect record.
+Result: one confirmed defect, D1. The output and the expected/actual record are in this folder.
+Code was not changed in this step.

@@ -1,0 +1,112 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- /Users/ecekilicaslan/Desktop/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/ecekilicaslan/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 77 items
+
+tests/test_pricing.py::test_negative_subtotal_raises[R-P1-negative-plain] PASSED [  1%]
+tests/test_pricing.py::test_negative_subtotal_raises[R-P1-negative-all-flags] PASSED [  2%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P2-0-premium] PASSED [  3%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P4-0-premium-coupon-does-not-stack] PASSED [  5%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-0-coupon] PASSED [  6%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-0-no-coupon] PASSED [  7%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P2-9999-premium] PASSED [  9%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P4-9999-premium-coupon-does-not-stack] PASSED [ 10%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-9999-coupon] PASSED [ 11%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-9999-no-coupon] PASSED [ 12%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P2-10000-premium] FAILED [ 14%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P4-10000-premium-coupon-does-not-stack] FAILED [ 15%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-10000-coupon] PASSED [ 16%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-10000-no-coupon] PASSED [ 18%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P2-10001-premium] PASSED [ 19%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P4-10001-premium-coupon-does-not-stack] PASSED [ 20%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-10001-coupon] PASSED [ 22%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-10001-no-coupon] PASSED [ 23%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P2-14999-premium] PASSED [ 24%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P4-14999-premium-coupon-does-not-stack] PASSED [ 25%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-14999-coupon] PASSED [ 27%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-14999-no-coupon] PASSED [ 28%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P2-15000-premium] PASSED [ 29%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P4-15000-premium-coupon-does-not-stack] PASSED [ 31%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-15000-coupon] PASSED [ 32%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-15000-no-coupon] PASSED [ 33%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P2-15001-premium] PASSED [ 35%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P4-15001-premium-coupon-does-not-stack] PASSED [ 36%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-15001-coupon] PASSED [ 37%]
+tests/test_pricing.py::test_discount_rate_partitions[R-P3-15001-no-coupon] PASSED [ 38%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-0-premium-express] PASSED [ 40%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-0-premium] PASSED [ 41%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-0-express] PASSED [ 42%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-0-standard] PASSED [ 44%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-9999-premium-express] PASSED [ 45%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-9999-premium] PASSED [ 46%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-9999-express] PASSED [ 48%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-9999-standard] PASSED [ 49%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10000-premium-express] PASSED [ 50%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10000-premium] PASSED [ 51%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10000-express] PASSED [ 53%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10000-standard] PASSED [ 54%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10001-premium-express] PASSED [ 55%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10001-premium] PASSED [ 57%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10001-express] PASSED [ 58%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-10001-standard] PASSED [ 59%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-14999-premium-express] PASSED [ 61%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-14999-premium] PASSED [ 62%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-14999-express] PASSED [ 63%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-14999-standard] PASSED [ 64%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-15000-premium-express] PASSED [ 66%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-15000-premium] PASSED [ 67%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-15000-express] PASSED [ 68%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-15000-standard] PASSED [ 70%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-15001-premium-express] PASSED [ 71%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-15001-premium] PASSED [ 72%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-15001-express] PASSED [ 74%]
+tests/test_pricing.py::test_shipping_fee_partitions[R-P5-15001-standard] PASSED [ 75%]
+tests/test_pricing.py::test_premium_10001_floors_discount_and_total_is_9001 PASSED [ 76%]
+tests/test_pricing.py::test_premium_15000_shipping_follows_original_subtotal PASSED [ 77%]
+tests/test_pricing.py::test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P2-R-P5-10000] FAILED [ 79%]
+tests/test_pricing.py::test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P5-10000-express-ignored] FAILED [ 80%]
+tests/test_pricing.py::test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P2-R-P5-10001] PASSED [ 81%]
+tests/test_pricing.py::test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P2-R-P6-14999-floors-to-2249] PASSED [ 83%]
+tests/test_pricing.py::test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P5-14999-express-ignored] PASSED [ 84%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-0-premium] PASSED [ 85%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-0-coupon-express] PASSED [ 87%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-0-standard] PASSED [ 88%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-9999-premium] PASSED [ 89%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-9999-coupon] PASSED [ 90%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-9999-express] PASSED [ 92%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-10000-coupon] PASSED [ 93%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-10000-express] PASSED [ 94%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-15000-coupon] PASSED [ 96%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-15000-standard] PASSED [ 97%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-15001-premium-floors] PASSED [ 98%]
+tests/test_pricing.py::test_order_total_at_boundaries[R-P6-15001-express-still-free] PASSED [100%]
+
+=================================== FAILURES ===================================
+______________ test_discount_rate_partitions[R-P2-10000-premium] _______________
+tests/test_pricing.py:56: in test_discount_rate_partitions
+    assert discount_rate(subtotal, premium, coupon) == expected
+E   assert 10 == 15
+E    +  where 10 = discount_rate(10000, True, False)
+___ test_discount_rate_partitions[R-P4-10000-premium-coupon-does-not-stack] ____
+tests/test_pricing.py:56: in test_discount_rate_partitions
+    assert discount_rate(subtotal, premium, coupon) == expected
+E   assert 10 == 15
+E    +  where 10 = discount_rate(10000, True, True)
+_ test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P2-R-P5-10000] _
+tests/test_pricing.py:128: in test_premium_between_10000_and_14999_gets_15_percent_and_pays_500
+    assert discount_rate(subtotal, True, False) == 15
+E   assert 10 == 15
+E    +  where 10 = discount_rate(10000, True, False)
+_ test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P5-10000-express-ignored] _
+tests/test_pricing.py:128: in test_premium_between_10000_and_14999_gets_15_percent_and_pays_500
+    assert discount_rate(subtotal, True, False) == 15
+E   assert 10 == 15
+E    +  where 10 = discount_rate(10000, True, False)
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_discount_rate_partitions[R-P2-10000-premium]
+FAILED tests/test_pricing.py::test_discount_rate_partitions[R-P4-10000-premium-coupon-does-not-stack]
+FAILED tests/test_pricing.py::test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P2-R-P5-10000]
+FAILED tests/test_pricing.py::test_premium_between_10000_and_14999_gets_15_percent_and_pays_500[R-P5-10000-express-ignored]
+========================= 4 failed, 73 passed in 0.13s =========================
