@@ -12,6 +12,7 @@ Recorded
 - Day4-Ece-pricing-defects
 - Day4-Buse-order-defects
 - Day5-Ece-pricing-fix-and-coverage
+- Day6-Ece-pricing-mutants
 
 Not done, so not stored here
-- Mutation experiment, the controlled CI fault, the flaky-test demo, and the final report
+- Order mutants, the controlled CI fault, the flaky-test demo, and the final report

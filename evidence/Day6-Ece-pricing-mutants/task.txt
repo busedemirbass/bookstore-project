@@ -1,0 +1,2 @@
+Task: Day 6, Ece. Six single-change pricing mutants from the corrected code, covering relational, arithmetic, Boolean, and constant replacement. Each mutant is a patch. Both suites run separately, and the code is restored after every mutant.
+Result: experiments/mutation/pricing-mutant-log.md. Starter score 0%. Expanded score 100%. bookstore/pricing.py is the corrected file again.
