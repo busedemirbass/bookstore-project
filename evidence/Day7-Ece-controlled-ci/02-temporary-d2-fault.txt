@@ -1,0 +1,5 @@
+Temporary CI fault. This commit puts D2 back on purpose for one red Actions run.
+Only bookstore/orders.py changes: quantity > stock becomes quantity >= stock.
+Ordering exactly the available stock is rejected again.
+Day 8 restores quantity > stock. This is not a new defect and not a pricing change.
+The green run recorded in this folder is the corrected code before this fault.
