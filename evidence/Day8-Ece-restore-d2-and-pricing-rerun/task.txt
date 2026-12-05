@@ -1,0 +1,18 @@
+Task: Day 8. Restore the temporary CI fault and record the third Actions run. Repeat the six pricing mutants on the restored code.
+
+Code
+- bookstore/orders.py line 14 is quantity > self.stock[sku] again.
+- bookstore/pricing.py is unchanged.
+- Local suite after the restore: 99 passed. See suite-after-restore.txt.
+
+Pricing repeat
+- Same six mutants as Day 6. None survived the expanded suite.
+- Starter score 0%. Expanded score 100%.
+- Details are in pricing-rerun.md. Raw pytest output is M-P1 through M-P6.
+
+CI trio
+- Green, corrected code: https://github.com/busedemirbass/bookstore-project/actions/runs/47323888062 commit a6bf35a
+- Red, temporary D2: https://github.com/busedemirbass/bookstore-project/actions/runs/47324167424 commit 23a3310
+- Third run: the push of the commit that adds this folder. Its message is `Restore D2 after the controlled red CI run`. Its log and coverage artifact are saved after that run finishes.
+
+The Day 7 red log and coverage artifact are included in the restore commit so they reach origin without another push of the faulty code.

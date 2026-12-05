@@ -13,6 +13,8 @@ Recorded
 - Day4-Buse-order-defects
 - Day5-Ece-pricing-fix-and-coverage
 - Day6-Ece-pricing-mutants
+- Day7-Ece-controlled-ci
+- Day8-Ece-restore-d2-and-pricing-rerun
 
 Not done, so not stored here
-- Order mutants, the controlled CI fault, the flaky-test demo, and the final report
+- Order mutants, the flaky-test demo, and the final report

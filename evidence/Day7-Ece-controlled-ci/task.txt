@@ -1,0 +1,46 @@
+Task: Day 7 controlled CI, first two runs of the trio. Record one new green Actions run of the corrected code, then one red run after a temporary one-line fault. Do not mix these runs with earlier Actions runs. Do not restore the fault in this task.
+
+Earlier runs that are not part of this trio
+- https://github.com/busedemirbass/bookstore-project/actions/runs/46935385966 (baseline)
+- https://github.com/busedemirbass/bookstore-project/actions/runs/47130758178 (coverage after the D1 fix)
+- https://github.com/busedemirbass/bookstore-project/actions/runs/47322546317 (pricing mutants)
+- Older red runs, including Buse's order fixes and the first pricing-test push
+
+1. Corrected code, green
+- Commit: a6bf35a957d3eaf1b78d7a0a91e98db55c4f110f
+- Message: Mark the corrected code for the controlled CI run
+- This commit changes no program behavior. pricing.py still has the D1 fix. orders.py still has the D2 and D3 fixes.
+- Run: https://github.com/busedemirbass/bookstore-project/actions/runs/47323888062
+- Event: push to main
+- Conclusion: success
+- Created: 2026-12-04T11:17:37Z
+- Job test: 12s (11:17:39Z to 11:17:51Z)
+- Pytest: 99 passed in 0.38s
+- CI coverage.xml: lines 50/50, branches 26/26
+- Saved as green-run.json, green-run.log, green-coverage-artifact/ci-corrected-coverage.xml
+- These three files are in commit 23a3310 so the green record is on origin. The code in that later commit is already the fault.
+
+2. Temporary D2 fault, red
+- Commit: 23a3310561010c320f4aa657647ec0e3309ce11f
+- Message: Reintroduce D2 temporarily for the controlled red CI run
+- The only program change is bookstore/orders.py line 14: quantity > self.stock[sku] became quantity >= self.stock[sku].
+- Ordering a quantity equal to the available stock is rejected again.
+- Run: https://github.com/busedemirbass/bookstore-project/actions/runs/47324167424
+- Event: push to main
+- Conclusion: failure
+- Created: 2026-12-04T11:19:27Z
+- Updated: 2026-12-04T11:19:41Z
+- Job test: 10s
+- Pytest: 1 failed, 98 passed in 0.33s
+- Failing test: tests/test_orders.py::test_place_valid_order[exact-stock]
+- Call: Bookstore({"A": 5}).place("O1", "A", 5, 2000)
+- The test expects that order to be accepted, stock to become 0, and the total to be 11000.
+- Actual: bookstore/orders.py:15 raises ValueError: insufficient stock
+- The coverage artifact still uploaded because the workflow uses if: always().
+- CI coverage.xml on this failed run: lines 50/50, branches 26/26. The faulty branch still executes, so coverage does not drop.
+- Saved as red-run.json, red-run.log, red-coverage-artifact/ci-fault-coverage.xml
+- These red files were saved after the run. They are not in commit 23a3310. Pushing them now would start another red run, so they stay local until Day 8 restores the line.
+
+The Node.js 20 deprecation warning on checkout, setup-python, and upload-artifact is not the test failure.
+
+Day 8, not done here: change quantity >= back to quantity >, push, and record the third run, which must be green.
