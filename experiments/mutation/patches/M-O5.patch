@@ -1,0 +1,13 @@
+diff --git a/bookstore/orders.py b/bookstore/orders.py
+index 1182a60..236d1a4 100644
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -21,7 +21,7 @@ class Bookstore:
+ 
+     def ship(self, order_id):
+         order = self.orders[order_id]
+-        if order['status'] != 'PLACED':
++        if order['status'] == 'PLACED':
+             raise ValueError('invalid transition')
+         order['status'] = 'SHIPPED'
+ 

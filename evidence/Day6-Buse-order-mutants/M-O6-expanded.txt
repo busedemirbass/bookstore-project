@@ -1,0 +1,23 @@
+........................................................................ [ 74%]
+..................F......                                                [100%]
+================================== FAILURES ===================================
+___________________ test_cancel_placed_order_restores_stock ___________________
+
+    def test_cancel_placed_order_restores_stock():
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+
+        shop.cancel("O1")
+
+        assert shop.orders["O1"]["status"] == "CANCELLED"
+>       assert shop.stock == {"A": 5}
+E       AssertionError: assert {'A': 1} == {'A': 5}
+E
+E         Differing items:
+E         {'A': 1} != {'A': 5}
+E         Use -v to get more diff
+
+tests\test_orders.py:86: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - Assert...
+1 failed, 96 passed in 0.13s

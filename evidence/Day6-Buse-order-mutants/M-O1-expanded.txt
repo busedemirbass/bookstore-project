@@ -1,0 +1,43 @@
+........................................................................ [ 74%]
+........F................                                                [100%]
+================================== FAILURES ===================================
+_____________________ test_place_valid_order[exact-stock] _____________________
+
+quantity = 5, unit_price = 2000, expected_stock = 0, expected_total = 11000
+
+    @pytest.mark.parametrize(
+        ("quantity", "unit_price", "expected_stock", "expected_total"),
+        [
+            pytest.param(1, 2000, 4, 3000, id="minimum-quantity"),
+            pytest.param(1, 1, 4, 1001, id="minimum-unit-price"),
+            pytest.param(4, 2000, 1, 9000, id="one-below-stock"),
+            pytest.param(5, 2000, 0, 11000, id="exact-stock"),
+        ],
+    )
+    def test_place_valid_order(quantity, unit_price, expected_stock, expected_total):
+        shop = Bookstore({"A": 5})
+
+>       total = shop.place("O1", "A", quantity, unit_price)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_orders.py:20:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000264AA5EEB10>
+order_id = 'O1', sku = 'A', quantity = 5, unit_price = 2000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_valid_order[exact-stock] - ValueError...
+1 failed, 96 passed in 0.13s

@@ -1,0 +1,13 @@
+diff --git a/bookstore/orders.py b/bookstore/orders.py
+index 1182a60..820f1d6 100644
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -14,7 +14,7 @@ class Bookstore:
+         if quantity > self.stock[sku]:
+             raise ValueError('insufficient stock')
+         total = order_total(quantity * unit_price, premium, coupon, express)
+-        self.stock[sku] -= quantity
++        self.stock[sku] += quantity
+         self.orders[order_id] = {'sku': sku, 'quantity': quantity,
+                                  'total': total, 'status': 'PLACED'}
+         return total

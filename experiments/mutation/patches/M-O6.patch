@@ -1,0 +1,11 @@
+diff --git a/bookstore/orders.py b/bookstore/orders.py
+index 1182a60..98cd68f 100644
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -29,5 +29,5 @@ class Bookstore:
+         order = self.orders[order_id]
+         if order['status'] != 'PLACED':
+             raise ValueError('invalid transition')
+-        self.stock[order['sku']] += order['quantity']
++        self.stock[order['sku']] -= order['quantity']
+         order['status'] = 'CANCELLED'
