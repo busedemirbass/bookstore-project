@@ -1,0 +1,59 @@
+........................................................................ [ 74%]
+.........F..F............                                                [100%]
+================================== FAILURES ===================================
+_______ test_place_invalid_order_keeps_stock_and_orders[zero-quantity] ________
+
+stock = 5, sku = 'A', quantity = 0, unit_price = 2000
+
+    @pytest.mark.parametrize(
+        ("stock", "sku", "quantity", "unit_price"),
+        [
+            pytest.param(5, "A", 0, 2000, id="zero-quantity"),
+            pytest.param(5, "A", -1, 2000, id="negative-quantity"),
+            pytest.param(5, "A", 1, -1, id="negative-unit-price"),
+            pytest.param(5, "A", 1, 0, id="zero-unit-price"),
+            pytest.param(0, "A", 1, 2000, id="zero-stock"),
+            pytest.param(5, "A", 6, 2000, id="one-above-stock"),
+            pytest.param(5, "B", 1, 2000, id="unknown-sku"),
+        ],
+    )
+    def test_place_invalid_order_keeps_stock_and_orders(stock, sku, quantity, unit_price):
+        shop = Bookstore({"A": stock})
+        stock_before = shop.stock.copy()
+        orders_before = deepcopy(shop.orders)
+
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:49: Failed
+______ test_place_invalid_order_keeps_stock_and_orders[zero-unit-price] _______
+
+stock = 5, sku = 'A', quantity = 1, unit_price = 0
+
+    @pytest.mark.parametrize(
+        ("stock", "sku", "quantity", "unit_price"),
+        [
+            pytest.param(5, "A", 0, 2000, id="zero-quantity"),
+            pytest.param(5, "A", -1, 2000, id="negative-quantity"),
+            pytest.param(5, "A", 1, -1, id="negative-unit-price"),
+            pytest.param(5, "A", 1, 0, id="zero-unit-price"),
+            pytest.param(0, "A", 1, 2000, id="zero-stock"),
+            pytest.param(5, "A", 6, 2000, id="one-above-stock"),
+            pytest.param(5, "B", 1, 2000, id="unknown-sku"),
+        ],
+    )
+    def test_place_invalid_order_keeps_stock_and_orders(stock, sku, quantity, unit_price):
+        shop = Bookstore({"A": stock})
+        stock_before = shop.stock.copy()
+        orders_before = deepcopy(shop.orders)
+
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:49: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_invalid_order_keeps_stock_and_orders[zero-quantity]
+FAILED tests/test_orders.py::test_place_invalid_order_keeps_stock_and_orders[zero-unit-price]
+2 failed, 95 passed in 0.13s

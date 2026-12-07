@@ -1,0 +1,289 @@
+........................................................................ [ 74%]
+.....FFFF........FFFFFF..                                                [100%]
+================================== FAILURES ===================================
+__________________ test_place_valid_order[minimum-quantity] ___________________
+
+quantity = 1, unit_price = 2000, expected_stock = 4, expected_total = 3000
+
+    @pytest.mark.parametrize(
+        ("quantity", "unit_price", "expected_stock", "expected_total"),
+        [
+            pytest.param(1, 2000, 4, 3000, id="minimum-quantity"),
+            pytest.param(1, 1, 4, 1001, id="minimum-unit-price"),
+            pytest.param(4, 2000, 1, 9000, id="one-below-stock"),
+            pytest.param(5, 2000, 0, 11000, id="exact-stock"),
+        ],
+    )
+    def test_place_valid_order(quantity, unit_price, expected_stock, expected_total):
+        shop = Bookstore({"A": 5})
+
+        total = shop.place("O1", "A", quantity, unit_price)
+
+        assert total == expected_total
+        assert shop.stock == {"A": expected_stock}
+>       assert shop.orders["O1"] == {
+            "sku": "A",
+            "quantity": quantity,
+            "total": expected_total,
+            "status": "PLACED",
+        }
+E       AssertionError: assert {'quantity': ...'total': 3000} == {'quantity': ...'total': 3000}
+E
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': 'SHIPPED'} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_orders.py:24: AssertionError
+_________________ test_place_valid_order[minimum-unit-price] __________________
+
+quantity = 1, unit_price = 1, expected_stock = 4, expected_total = 1001
+
+    @pytest.mark.parametrize(
+        ("quantity", "unit_price", "expected_stock", "expected_total"),
+        [
+            pytest.param(1, 2000, 4, 3000, id="minimum-quantity"),
+            pytest.param(1, 1, 4, 1001, id="minimum-unit-price"),
+            pytest.param(4, 2000, 1, 9000, id="one-below-stock"),
+            pytest.param(5, 2000, 0, 11000, id="exact-stock"),
+        ],
+    )
+    def test_place_valid_order(quantity, unit_price, expected_stock, expected_total):
+        shop = Bookstore({"A": 5})
+
+        total = shop.place("O1", "A", quantity, unit_price)
+
+        assert total == expected_total
+        assert shop.stock == {"A": expected_stock}
+>       assert shop.orders["O1"] == {
+            "sku": "A",
+            "quantity": quantity,
+            "total": expected_total,
+            "status": "PLACED",
+        }
+E       AssertionError: assert {'quantity': ...'total': 1001} == {'quantity': ...'total': 1001}
+E
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': 'SHIPPED'} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_orders.py:24: AssertionError
+___________________ test_place_valid_order[one-below-stock] ___________________
+
+quantity = 4, unit_price = 2000, expected_stock = 1, expected_total = 9000
+
+    @pytest.mark.parametrize(
+        ("quantity", "unit_price", "expected_stock", "expected_total"),
+        [
+            pytest.param(1, 2000, 4, 3000, id="minimum-quantity"),
+            pytest.param(1, 1, 4, 1001, id="minimum-unit-price"),
+            pytest.param(4, 2000, 1, 9000, id="one-below-stock"),
+            pytest.param(5, 2000, 0, 11000, id="exact-stock"),
+        ],
+    )
+    def test_place_valid_order(quantity, unit_price, expected_stock, expected_total):
+        shop = Bookstore({"A": 5})
+
+        total = shop.place("O1", "A", quantity, unit_price)
+
+        assert total == expected_total
+        assert shop.stock == {"A": expected_stock}
+>       assert shop.orders["O1"] == {
+            "sku": "A",
+            "quantity": quantity,
+            "total": expected_total,
+            "status": "PLACED",
+        }
+E       AssertionError: assert {'quantity': ...'total': 9000} == {'quantity': ...'total': 9000}
+E
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': 'SHIPPED'} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_orders.py:24: AssertionError
+_____________________ test_place_valid_order[exact-stock] _____________________
+
+quantity = 5, unit_price = 2000, expected_stock = 0, expected_total = 11000
+
+    @pytest.mark.parametrize(
+        ("quantity", "unit_price", "expected_stock", "expected_total"),
+        [
+            pytest.param(1, 2000, 4, 3000, id="minimum-quantity"),
+            pytest.param(1, 1, 4, 1001, id="minimum-unit-price"),
+            pytest.param(4, 2000, 1, 9000, id="one-below-stock"),
+            pytest.param(5, 2000, 0, 11000, id="exact-stock"),
+        ],
+    )
+    def test_place_valid_order(quantity, unit_price, expected_stock, expected_total):
+        shop = Bookstore({"A": 5})
+
+        total = shop.place("O1", "A", quantity, unit_price)
+
+        assert total == expected_total
+        assert shop.stock == {"A": expected_stock}
+>       assert shop.orders["O1"] == {
+            "sku": "A",
+            "quantity": quantity,
+            "total": expected_total,
+            "status": "PLACED",
+        }
+E       AssertionError: assert {'quantity': ...total': 11000} == {'quantity': ...total': 11000}
+E
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': 'SHIPPED'} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_orders.py:24: AssertionError
+________________ test_ship_placed_order_keeps_stock_unchanged _________________
+
+    def test_ship_placed_order_keeps_stock_unchanged():
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+
+>       shop.ship("O1")
+
+tests\test_orders.py:73:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B6E8F83050>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+___________________ test_cancel_placed_order_restores_stock ___________________
+
+    def test_cancel_placed_order_restores_stock():
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+
+>       shop.cancel("O1")
+
+tests\test_orders.py:83:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B6E8F81760>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+____ test_terminal_order_rejects_transition_without_changes[ship-shipped] _____
+
+prepare = 'ship', operation = 'ship'
+
+    @pytest.mark.parametrize("prepare", ["ship", "cancel"], ids=["shipped", "cancelled"])
+    @pytest.mark.parametrize("operation", ["ship", "cancel"])
+    def test_terminal_order_rejects_transition_without_changes(prepare, operation):
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+>       getattr(shop, prepare)("O1")
+
+tests\test_orders.py:94:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B6E8F79490>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+___ test_terminal_order_rejects_transition_without_changes[ship-cancelled] ____
+
+prepare = 'cancel', operation = 'ship'
+
+    @pytest.mark.parametrize("prepare", ["ship", "cancel"], ids=["shipped", "cancelled"])
+    @pytest.mark.parametrize("operation", ["ship", "cancel"])
+    def test_terminal_order_rejects_transition_without_changes(prepare, operation):
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+>       getattr(shop, prepare)("O1")
+
+tests\test_orders.py:94:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B6E8F7B290>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+___ test_terminal_order_rejects_transition_without_changes[cancel-shipped] ____
+
+prepare = 'ship', operation = 'cancel'
+
+    @pytest.mark.parametrize("prepare", ["ship", "cancel"], ids=["shipped", "cancelled"])
+    @pytest.mark.parametrize("operation", ["ship", "cancel"])
+    def test_terminal_order_rejects_transition_without_changes(prepare, operation):
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+>       getattr(shop, prepare)("O1")
+
+tests\test_orders.py:94:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B6E8F82D80>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+__ test_terminal_order_rejects_transition_without_changes[cancel-cancelled] ___
+
+prepare = 'cancel', operation = 'cancel'
+
+    @pytest.mark.parametrize("prepare", ["ship", "cancel"], ids=["shipped", "cancelled"])
+    @pytest.mark.parametrize("operation", ["ship", "cancel"])
+    def test_terminal_order_rejects_transition_without_changes(prepare, operation):
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+>       getattr(shop, prepare)("O1")
+
+tests\test_orders.py:94:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B6E8F811C0>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_valid_order[minimum-quantity] - Asser...
+FAILED tests/test_orders.py::test_place_valid_order[minimum-unit-price] - Ass...
+FAILED tests/test_orders.py::test_place_valid_order[one-below-stock] - Assert...
+FAILED tests/test_orders.py::test_place_valid_order[exact-stock] - AssertionE...
+FAILED tests/test_orders.py::test_ship_placed_order_keeps_stock_unchanged - V...
+FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - ValueE...
+FAILED tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[ship-shipped]
+FAILED tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[ship-cancelled]
+FAILED tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[cancel-shipped]
+FAILED tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[cancel-cancelled]
+10 failed, 87 passed in 0.16s

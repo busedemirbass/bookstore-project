@@ -1,0 +1,96 @@
+........................................................................ [ 74%]
+.................F.FFF...                                                [100%]
+================================== FAILURES ===================================
+________________ test_ship_placed_order_keeps_stock_unchanged _________________
+
+    def test_ship_placed_order_keeps_stock_unchanged():
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+
+>       shop.ship("O1")
+
+tests\test_orders.py:73:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000266348DAD20>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+____ test_terminal_order_rejects_transition_without_changes[ship-shipped] _____
+
+prepare = 'ship', operation = 'ship'
+
+    @pytest.mark.parametrize("prepare", ["ship", "cancel"], ids=["shipped", "cancelled"])
+    @pytest.mark.parametrize("operation", ["ship", "cancel"])
+    def test_terminal_order_rejects_transition_without_changes(prepare, operation):
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+>       getattr(shop, prepare)("O1")
+
+tests\test_orders.py:94:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000266348DB650>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+___ test_terminal_order_rejects_transition_without_changes[ship-cancelled] ____
+
+prepare = 'cancel', operation = 'ship'
+
+    @pytest.mark.parametrize("prepare", ["ship", "cancel"], ids=["shipped", "cancelled"])
+    @pytest.mark.parametrize("operation", ["ship", "cancel"])
+    def test_terminal_order_rejects_transition_without_changes(prepare, operation):
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+        getattr(shop, prepare)("O1")
+        stock_before = shop.stock.copy()
+        orders_before = deepcopy(shop.orders)
+
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:98: Failed
+___ test_terminal_order_rejects_transition_without_changes[cancel-shipped] ____
+
+prepare = 'ship', operation = 'cancel'
+
+    @pytest.mark.parametrize("prepare", ["ship", "cancel"], ids=["shipped", "cancelled"])
+    @pytest.mark.parametrize("operation", ["ship", "cancel"])
+    def test_terminal_order_rejects_transition_without_changes(prepare, operation):
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+>       getattr(shop, prepare)("O1")
+
+tests\test_orders.py:94:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000266348E2420>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_ship_placed_order_keeps_stock_unchanged - V...
+FAILED tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[ship-shipped]
+FAILED tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[ship-cancelled]
+FAILED tests/test_orders.py::test_terminal_order_rejects_transition_without_changes[cancel-shipped]
+4 failed, 93 passed in 0.14s

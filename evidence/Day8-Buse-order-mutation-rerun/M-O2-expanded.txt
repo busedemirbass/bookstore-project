@@ -1,0 +1,153 @@
+........................................................................ [ 74%]
+.....FFFF........FF......                                                [100%]
+================================== FAILURES ===================================
+__________________ test_place_valid_order[minimum-quantity] ___________________
+
+quantity = 1, unit_price = 2000, expected_stock = 4, expected_total = 3000
+
+    @pytest.mark.parametrize(
+        ("quantity", "unit_price", "expected_stock", "expected_total"),
+        [
+            pytest.param(1, 2000, 4, 3000, id="minimum-quantity"),
+            pytest.param(1, 1, 4, 1001, id="minimum-unit-price"),
+            pytest.param(4, 2000, 1, 9000, id="one-below-stock"),
+            pytest.param(5, 2000, 0, 11000, id="exact-stock"),
+        ],
+    )
+    def test_place_valid_order(quantity, unit_price, expected_stock, expected_total):
+        shop = Bookstore({"A": 5})
+
+        total = shop.place("O1", "A", quantity, unit_price)
+
+        assert total == expected_total
+>       assert shop.stock == {"A": expected_stock}
+E       AssertionError: assert {'A': 6} == {'A': 4}
+E
+E         Differing items:
+E         {'A': 6} != {'A': 4}
+E         Use -v to get more diff
+
+tests\test_orders.py:23: AssertionError
+_________________ test_place_valid_order[minimum-unit-price] __________________
+
+quantity = 1, unit_price = 1, expected_stock = 4, expected_total = 1001
+
+    @pytest.mark.parametrize(
+        ("quantity", "unit_price", "expected_stock", "expected_total"),
+        [
+            pytest.param(1, 2000, 4, 3000, id="minimum-quantity"),
+            pytest.param(1, 1, 4, 1001, id="minimum-unit-price"),
+            pytest.param(4, 2000, 1, 9000, id="one-below-stock"),
+            pytest.param(5, 2000, 0, 11000, id="exact-stock"),
+        ],
+    )
+    def test_place_valid_order(quantity, unit_price, expected_stock, expected_total):
+        shop = Bookstore({"A": 5})
+
+        total = shop.place("O1", "A", quantity, unit_price)
+
+        assert total == expected_total
+>       assert shop.stock == {"A": expected_stock}
+E       AssertionError: assert {'A': 6} == {'A': 4}
+E
+E         Differing items:
+E         {'A': 6} != {'A': 4}
+E         Use -v to get more diff
+
+tests\test_orders.py:23: AssertionError
+___________________ test_place_valid_order[one-below-stock] ___________________
+
+quantity = 4, unit_price = 2000, expected_stock = 1, expected_total = 9000
+
+    @pytest.mark.parametrize(
+        ("quantity", "unit_price", "expected_stock", "expected_total"),
+        [
+            pytest.param(1, 2000, 4, 3000, id="minimum-quantity"),
+            pytest.param(1, 1, 4, 1001, id="minimum-unit-price"),
+            pytest.param(4, 2000, 1, 9000, id="one-below-stock"),
+            pytest.param(5, 2000, 0, 11000, id="exact-stock"),
+        ],
+    )
+    def test_place_valid_order(quantity, unit_price, expected_stock, expected_total):
+        shop = Bookstore({"A": 5})
+
+        total = shop.place("O1", "A", quantity, unit_price)
+
+        assert total == expected_total
+>       assert shop.stock == {"A": expected_stock}
+E       AssertionError: assert {'A': 9} == {'A': 1}
+E
+E         Differing items:
+E         {'A': 9} != {'A': 1}
+E         Use -v to get more diff
+
+tests\test_orders.py:23: AssertionError
+_____________________ test_place_valid_order[exact-stock] _____________________
+
+quantity = 5, unit_price = 2000, expected_stock = 0, expected_total = 11000
+
+    @pytest.mark.parametrize(
+        ("quantity", "unit_price", "expected_stock", "expected_total"),
+        [
+            pytest.param(1, 2000, 4, 3000, id="minimum-quantity"),
+            pytest.param(1, 1, 4, 1001, id="minimum-unit-price"),
+            pytest.param(4, 2000, 1, 9000, id="one-below-stock"),
+            pytest.param(5, 2000, 0, 11000, id="exact-stock"),
+        ],
+    )
+    def test_place_valid_order(quantity, unit_price, expected_stock, expected_total):
+        shop = Bookstore({"A": 5})
+
+        total = shop.place("O1", "A", quantity, unit_price)
+
+        assert total == expected_total
+>       assert shop.stock == {"A": expected_stock}
+E       AssertionError: assert {'A': 10} == {'A': 0}
+E
+E         Differing items:
+E         {'A': 10} != {'A': 0}
+E         Use -v to get more diff
+
+tests\test_orders.py:23: AssertionError
+________________ test_ship_placed_order_keeps_stock_unchanged _________________
+
+    def test_ship_placed_order_keeps_stock_unchanged():
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+
+        shop.ship("O1")
+
+        assert shop.orders["O1"]["status"] == "SHIPPED"
+>       assert shop.stock == {"A": 3}
+E       AssertionError: assert {'A': 7} == {'A': 3}
+E
+E         Differing items:
+E         {'A': 7} != {'A': 3}
+E         Use -v to get more diff
+
+tests\test_orders.py:76: AssertionError
+___________________ test_cancel_placed_order_restores_stock ___________________
+
+    def test_cancel_placed_order_restores_stock():
+        shop = Bookstore({"A": 5})
+        shop.place("O1", "A", 2, 2000)
+
+        shop.cancel("O1")
+
+        assert shop.orders["O1"]["status"] == "CANCELLED"
+>       assert shop.stock == {"A": 5}
+E       AssertionError: assert {'A': 9} == {'A': 5}
+E
+E         Differing items:
+E         {'A': 9} != {'A': 5}
+E         Use -v to get more diff
+
+tests\test_orders.py:86: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_valid_order[minimum-quantity] - Asser...
+FAILED tests/test_orders.py::test_place_valid_order[minimum-unit-price] - Ass...
+FAILED tests/test_orders.py::test_place_valid_order[one-below-stock] - Assert...
+FAILED tests/test_orders.py::test_place_valid_order[exact-stock] - AssertionE...
+FAILED tests/test_orders.py::test_ship_placed_order_keeps_stock_unchanged - A...
+FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - Assert...
+6 failed, 91 passed in 0.14s
